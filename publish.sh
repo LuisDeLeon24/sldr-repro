@@ -84,7 +84,7 @@ import fnmatch, os, sys
 from pathlib import Path
 
 ALLOW = ["app.py", "README.md", "requirements.txt", "results.json", "run.sh", "modal_app.py", "compare_table14.py",
-         "collect_results.sh", "run_experiments.sh", "publish.sh", "patches/*", "environment/*", "results/*", "logs/*",
+         "collect_results.sh", "run_experiments.sh", "publish.sh", "hf_job.py", "hf_job_launch.py", "hf_jobs_check.py", "run_hfjob.sh", "patches/*", "environment/*", "results/*", "logs/*",
          ".gitignore"]
 IGNORE = ["*ft_lora*", "*safety_lora*", "*/harmful/*", "*.safetensors", "*.bin", "*.pt", "upstream/*", ".git/*",
           "__pycache__/*", "*.pyc"]

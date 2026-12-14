@@ -3,3 +3,4 @@ upstream/
 __pycache__/
 *.pyc
 results/smoke/
+results/run-*/
