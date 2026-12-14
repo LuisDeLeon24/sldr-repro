@@ -176,3 +176,7 @@ Pending: raw session export of the agent used, uploaded as-is to a Hub dataset t
 - `environment/`: upstream pinned requirements + per-run `pip freeze` and `nvidia-smi`. `requirements.txt` is for this Space's UI only.
 - `app.py`: the explainer. `results/`, `logs/`: outputs (empty until runs finish).
 
+
+## Open artifact
+
+The open-artifact card is in [`artifact/README.md`](artifact/README.md) (dataset `Liszt2/sldr-repro-artifact`, private).
