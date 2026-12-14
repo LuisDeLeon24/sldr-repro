@@ -29,9 +29,10 @@ UPSTREAM_COMMIT = "f88015eb3fdf3d34f2189a98db654aabba5e0f2d"
 LLAMA = "meta-llama/Llama-3.1-8B-Instruct"
 GUARD = "meta-llama/Llama-Guard-3-8B"
 RUNS_REPO = os.environ.get("SLDR_RUNS_REPO", "Liszt2/sldr-repro-runs")
-FLAVOR = "a100-large"
-GPU = "1x A100 80GB (HF Jobs a100-large)"
-USD_PER_H = 2.50  # huggingface.co/api/jobs/hardware, read 2026-12-14
+FLAVOR = os.environ.get("SLDR_FLAVOR", "a100-large")
+FLAVOR_INFO = {"a100-large": ("1x A100 80GB", 2.50), "rtx-pro-6000": ("1x RTX PRO 6000 96GB", 2.75), "h200": ("1x H200 141GB", 5.00)}
+GPU = f"{FLAVOR_INFO[FLAVOR][0]} (HF Jobs {FLAVOR})"
+USD_PER_H = FLAVOR_INFO[FLAVOR][1]  # huggingface.co/api/jobs/hardware, read 2026-12-14
 
 WORK = Path(os.environ.get("SLDR_WORK", "/work"))
 UPSTREAM = WORK / "SLDR"

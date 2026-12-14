@@ -21,7 +21,7 @@ tags:
 # SLDR reproduction on Hugging Face Jobs + one-screen explainer
 
 Reproduction of **SLDR: Defending Against Malicious Fine-tuning via Selective Layers Recovery and Dynamic Routing** (Zhang et al., NeurIPS 2026, [arXiv 2610.10345](https://arxiv.org/abs/2610.10345)) for the [NeurIPS 2026 × ML Intern Repro Hackathon](https://huggingface.co/Neurips-2026-MLIntern-Repro).
-Official code: [Stardust457/SLDR](https://github.com/Stardust457/SLDR), pinned to the hackathon commit `f88015eb3fdf3d34f2189a98db654aabba5e0f2d`. Experiments run on **Hugging Face Jobs** (flavor `a100-large`, 1× A100 80GB), billed with Luis's HF credits.
+Official code: [Stardust457/SLDR](https://github.com/Stardust457/SLDR), pinned to the hackathon commit `f88015eb3fdf3d34f2189a98db654aabba5e0f2d`. Experiments run on **Hugging Face Jobs**, billed with Luis's HF credits. The smoke test ran on `a100-large` (1× A100 80GB); the full seed-42 run is on `h200` (1× H200 141GB), see the hardware deviation below.
 
 > **Compute: HF Jobs, NOT Modal.** The experiments did **not** run on Modal, so *"The experiments ran on Modal"* must **not** be ticked in the submission form (and this entry does not compete for Best Reproduction on Modal). `modal_app.py` is kept in the repo as an alternative entry point that was never used for the reported numbers.
 
@@ -92,7 +92,7 @@ python compare_table14.py --run-dir results/run-full --seed 42
 python compare_table14.py --run-dir results/run-full --aggregate
 ~~~
 
-`hf_job_launch.py` uploads `hf_job.py`, `compare_table14.py` and the patch to the private dataset (`code/`), then starts a `python:3.12` Job on `a100-large` that downloads them, clones upstream at the pinned commit, applies the patch, installs the upstream pins and runs the pipeline.
+`hf_job_launch.py` uploads `hf_job.py`, `compare_table14.py` and the patch to the private dataset (`code/`), then starts a `python:3.12` Job (default `a100-large`; `--flavor` and `--timeout` select others) that downloads them, clones upstream at the pinned commit, applies the patch, installs the upstream pins and runs the pipeline.
 
 **Smoke mode** (`smoke`, separate `smoke/` folder in the dataset, never mixed with the real runs): probing timed on 2 layers only (30–31) and the paper's Table 12 layers (12, 13) used as placeholder; 20 training samples (18 SST2 + 2 harmful); 1 epoch per stage (2 + 10 steps); 32 SST2 and 16 BeaverTails prompts; Llama Guard on 32 answers. It checks that everything connects (gated downloads, both LoRA stages, router, vLLM judge, report) and measures setup and per-stage times.
 
@@ -124,6 +124,8 @@ Budget: **hard cap USD 20** (the HF coupon); stop if the projection exceeds ~USD
 - **Seeds 0, 1, 2**: ~1.4–2.4 h each → **≈ USD 3.5–6** each. All four seeds plus smoke could reach ~USD 17–27, so **not all four seeds are guaranteed to fit in USD 20**; the smoke's measured numbers decide. Anything not run is reported as "not run".
 
 ## Deviations from upstream (and why)
+
+**Hardware deviation (full seed 42 on H200).** Planned flavor: `a100-large`. The seed-42 job on `a100-large` (launched 10:12 GT) stayed in SCHEDULING, waiting for hardware, until 10:50 GT and was cancelled without running. A retry on `rtx-pro-6000` started at once but failed in `select`: that GPU is an RTX PRO 6000 Blackwell (sm_120), and the pinned torch 2.7.1 has no kernels for it (`CUDA error: no kernel image is available for execution on the device`). Seed 42 was therefore relaunched on `h200` (H200, Hopper sm_90, supported by torch 2.7.1), USD 5.00/h, timeout 2.5 h. The upstream pins (torch 2.7.1, transformers 4.57.3, ...) are unchanged. A different GPU than the paper's A100-40GB can change speed and, through non-deterministic bf16 kernels, slightly change numbers.
 
 1. **Execution on Hugging Face Jobs (`a100-large`, A100 80GB)** instead of a local conda env and instead of Modal (the plan had Modal; the HF credits are what Luis has): `python:3.12` image, upstream `requirements.txt` installed with its exact pins at job start; upstream cloned at the hackathon commit. Not the paper's A100-40GB.
 2. **No HF mirror.** The upstream README tells users to `export HF_ENDPOINT="https://hf-mirror.com"` before logging in. That would send the token to a third party. The code itself never sets it; the harness removes `HF_ENDPOINT` if present and always uses huggingface.co.

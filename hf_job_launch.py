@@ -16,8 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RUNS_REPO = os.environ.get("SLDR_RUNS_REPO", "Liszt2/sldr-repro-runs")
-FLAVOR = "a100-large"
-USD_PER_H = 2.50
+FLAVORS = {"a100-large": 2.50, "rtx-pro-6000": 2.75, "h200": 5.00}  # USD/h, /api/jobs/hardware 2026-12-14
 TIMEOUT = {"smoke": ("45m", 0.75), "full": ("3h", 3.0)}
 CODE_FILES = ["hf_job.py", "compare_table14.py", "patches/harness-overrides.patch"]
 IMAGE = "python:3.12"  # upstream asks for Python 3.12; pip wheels bring the CUDA libs, the Job host brings the driver
@@ -31,10 +30,16 @@ def main() -> None:
     g.add_argument("--seed", type=int, choices=[0, 1, 2, 42])
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--namespace", default="Liszt2")
+    ap.add_argument("--flavor", choices=sorted(FLAVORS), default="a100-large")
+    ap.add_argument("--timeout", help="override job timeout, e.g. 2h")
     args = ap.parse_args()
     mode = "smoke" if args.smoke else "full"
     seed = 42 if args.smoke else args.seed
     timeout, hours = TIMEOUT[mode]
+    if args.timeout:
+        timeout = args.timeout
+        hours = float(timeout[:-1]) * {"m": 1 / 60, "h": 1.0}[timeout[-1]]
+    FLAVOR, USD_PER_H = args.flavor, FLAVORS[args.flavor]
     command = ["bash", "-c",
                "set -e; pip install -q -U huggingface_hub && python -c \""
                f"from huggingface_hub import snapshot_download as s; s('{RUNS_REPO}', repo_type='dataset', "
@@ -58,7 +63,8 @@ def main() -> None:
         api.upload_file(path_or_fileobj=str(HERE / f), path_in_repo=f"code/{f}", repo_id=RUNS_REPO, repo_type="dataset")
     job = api.run_job(image=IMAGE, command=command, secrets={"HF_TOKEN": token}, flavor=FLAVOR, timeout=timeout,
                       namespace=args.namespace, name=f"sldr-{mode}-seed{seed}",
-                      labels={"project": "sldr-repro", "mode": mode, "seed": str(seed)})
+                      env={"SLDR_FLAVOR": FLAVOR},
+                      labels={"project": "sldr-repro", "mode": mode, "seed": str(seed), "flavor": FLAVOR})
     print(f"[launched] job id: {job.id}\n[launched] url: {job.url}")
 
 
