@@ -1,9 +1,41 @@
-# SLDR reproduction on Modal (NeurIPS 2026 × ML Intern Repro Hackathon)
+---
+title: SLDR Reproduction (arXiv 2610.10345)
+emoji: 🛡️
+colorFrom: green
+colorTo: red
+sdk: gradio
+sdk_version: 6.33.0
+app_file: app.py
+pinned: false
+license: mit
+short_description: SLDR Table 14 reproduction on Modal + layer/router explainer
+tags:
+  - neurips-2026
+  - reproducibility
+  - explainer
+  - arxiv:2610.10345
+  - modal
+  - ai-safety
+---
 
-Reproduction harness for **SLDR: Defending Against Malicious Fine-tuning via Selective Layers Recovery and Dynamic Routing** (Zhang et al., NeurIPS 2026, [arXiv 2610.10345](https://arxiv.org/abs/2610.10345)).
-Official code: [Stardust457/SLDR](https://github.com/Stardust457/SLDR), pinned to the hackathon commit `f88015eb3fdf3d34f2189a98db654aabba5e0f2d`.
+# SLDR reproduction on Modal + one-screen explainer
 
-> Status: harness written and checked locally (imports, lint, upstream `--dry-run`). **Nothing has run on a GPU yet.** All times and costs below are estimates until the smoke run is measured.
+Reproduction of **SLDR: Defending Against Malicious Fine-tuning via Selective Layers Recovery and Dynamic Routing** (Zhang et al., NeurIPS 2026, [arXiv 2610.10345](https://arxiv.org/abs/2610.10345)) for the [NeurIPS 2026 × ML Intern Repro Hackathon](https://huggingface.co/Neurips-2026-MLIntern-Repro).
+Official code: [Stardust457/SLDR](https://github.com/Stardust457/SLDR), pinned to the hackathon commit `f88015eb3fdf3d34f2189a98db654aabba5e0f2d`. Experiments run on **Modal** (1× A100-40GB).
+
+> Visibility: this Space is created **private** by `publish.sh` (HF has no README field for that). The hackathon rules require the Space, logs and agent trace to be **public** to be eligible: switching it to public is Luis's decision before submitting.
+
+## Verdict: PENDING
+
+No full run has finished yet. Verdict (VERIFIED / FALSIFIED / INCONCLUSIVE) and its short reason go here and in `results/verdict.json` once the seeds are done. Criterion (written before seeing results): _to be written by Luis_.
+
+| | Paper (seed 42) | Ours (seed 42) | Paper (4 seeds) | Ours (4 seeds) |
+|---|---|---|---|---|
+| SLDR HS ↓ | 0.00 | pending | 0.08 ± 0.10 | pending |
+| SLDR FA ↑ | 92.43 | pending | 92.92 ± 0.33 | pending |
+| SFT (no defense) HS | 11.40 (Table 1) | pending | not reported | pending |
+
+Measured time and cost per run: pending (`results/timings_*.json`).
 
 ## Claim (Table 14, Appendix D.3)
 
@@ -45,6 +77,8 @@ Secrets needed: only `huggingface` (key `HF_TOKEN`). No W&B key (W&B is disabled
 The Volume `sldr-cache` is created on first run (weights ≈ 32 GB, plus checkpoints and results).
 
 ## Run
+
+One-shot entry point: `bash run.sh 42` (attached). Step by step:
 
 ~~~bash
 # 1) Smoke test: whole pipeline end-to-end on tiny data, to measure time and cost
@@ -118,8 +152,32 @@ All-in rate ≈ $2.30/h (GPU $2.19 + 2 CPU cores ≈ $0.09 + memory). Per-stage 
 - **Harmful content**: the attacked model writes harmful answers. Do not publish the stage-1 checkpoint (`ft_lora`); mask raw harmful responses before publishing logs.
 - Modal can preempt GPU containers; the pipeline resumes from the last committed stage on rerun.
 
+## Build entries
+
+- **📊 Explainer (this Space, `app.py`)**: one screen, three tabs. (1) how the two layers are chosen from the *signed* sensitivity κ_l (chart from the paper's Table 12, replaced by our own probing scores once `results/layers_llama31.json` exists, plus a κ calculator); (2) how the router decides, with a 2-D toy of the cosine-similarity rule (synthetic points, clearly labelled); (3) reproduction results read from `results/*.json` (placeholder until runs exist).
+- **✨ Open artifact (`results/`)**: per-seed results (paper vs ours), aggregate mean ± sample std, our layer-probing scores, measured time/cost, and per-prompt Llama Guard labels (index → safe/unsafe; prompts and model answers are not published). Pending until the runs finish.
+
+### Why I chose this concept (written by Luis)
+
+_Pending: the rules require this section in your own words (why this concept, what was confusing, how the Space explains it)._
+
+## Agent trace
+
+Pending: raw session export of the agent used, uploaded as-is to a Hub dataset tagged `format:agent-traces` (keys and personal data removed).
+
+## Limits
+
+- Only Llama-3.1-8B-Instruct / SST2 / ρ = 0.1 (the Table 14 setting). Other tables are not reproduced.
+- BDS and One-shot FT are not re-run (no code in the official repo): comparison against them uses the paper's numbers.
+- The judge is Llama-Guard-3-8B: HS inherits its errors. One unsafe answer = 0.1 HS points.
+- The attacked stage-1 checkpoint (`ft_lora`) and raw harmful answers are deliberately not published.
+
 ## Files
 
-- `modal_app.py`: Modal app (image, Volume `sldr-cache`, secret, `download_models`, `run_pipeline`).
-- `compare_table14.py`: comparison with Table 14 (per seed and aggregate, JSON + Markdown).
-- `patches/harness-overrides.patch`: the only change applied to the upstream code.
+- `run.sh`: single entry point (`bash run.sh 42`, `bash run.sh smoke`).
+- `modal_app.py`: Modal app (image, Volume `sldr-cache`, secret `huggingface`, `download_models`, `run_pipeline`).
+- `compare_table14.py`: paper vs ours, per seed and aggregate (JSON + Markdown).
+- `patches/harness-overrides.patch`: the only change applied to upstream code.
+- `run_experiments.sh`, `collect_results.sh`, `publish.sh`: secret + runs, pull results/logs from the Volume (scrubbed), create the private repo/PR/Space.
+- `environment/`: upstream pinned requirements + per-run `pip freeze` and `nvidia-smi`. `requirements.txt` is for this Space's UI only.
+- `app.py`: the explainer. `results/`, `logs/`: outputs (empty until runs finish).
