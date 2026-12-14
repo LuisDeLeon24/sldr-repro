@@ -47,7 +47,7 @@ github() {
     else
         run gh_api -X POST "$api/user/repos" \
             -d "{\"name\":\"$GH_REPO\",\"private\":true,\"auto_init\":false,\"description\":\"Reproduction of SLDR (arXiv 2610.10345) Table 14 on Modal\"}" -o /dev/null
-        say "created private repo $GH_OWNER/$GH_REPO"
+        [[ "$DRY_RUN" == 1 ]] || say "created private repo $GH_OWNER/$GH_REPO"
     fi
 
     local url="https://github.com/$GH_OWNER/$GH_REPO.git"
