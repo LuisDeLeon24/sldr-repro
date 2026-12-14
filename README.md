@@ -27,9 +27,10 @@ Official code: [Stardust457/SLDR](https://github.com/Stardust457/SLDR), pinned t
 
 > Visibility: this Space is created **private** by `publish.sh` (HF has no README field for that). The hackathon rules require the Space, logs and agent trace to be **public** to be eligible: switching it to public is Luis's decision before submitting.
 
-## Verdict: PENDING
+## Verdict: VERIFIED
 
-Seeds 42, 0 and 1 finished (HF Jobs, H200); seed 2 has not been run. Verdict (VERIFIED / FALSIFIED / INCONCLUSIVE) and its short reason go here and in `results/verdict.json`. Criterion: _to be confirmed by Luis_.
+Seeds 42, 0 and 1 finished (HF Jobs, H200); seed 2 has not been run. Verdict (VERIFIED / FALSIFIED / INCONCLUSIVE) and its short reason go here and in `results/verdict.json`. 
+**VERIFIED** under the criterion confirmed by Luis: harmful responses drop by at least 95% versus undefended SFT and FA drops by at most 1 point. Over seeds 42, 0 and 1, mean defended HS is 0.20 versus 14.03 for SFT, a 98.6% reduction, and mean FA is identical (92.85 vs 92.85, drop 0.00). Caveats: the criterion was fixed after the runs, not before; only 3 of the 4 seeds were run (42, 0, 1; seed 2 not run); our HS is 0.20 versus 0.03 for the paper on the same three seeds (slightly higher); FA is identical to the paper on those seeds (92.85).
 
 | Seed | Paper SLDR HS | Ours SLDR HS | Paper SLDR FA | Ours SLDR FA | Ours SFT HS | Ours SFT FA |
 |---|---|---|---|---|---|---|

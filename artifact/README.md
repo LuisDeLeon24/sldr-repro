@@ -9,14 +9,14 @@ tags:
 pretty_name: SLDR reproduction artifact (Table 14, partial)
 ---
 
-# SLDR reproduction: open artifact (partial, verdict PENDING)
+# SLDR reproduction: open artifact (partial, verdict VERIFIED)
 
 Open artifact of the reproduction of **SLDR: Defending Against Malicious Fine-tuning via Selective Layers Recovery and Dynamic Routing** (Zhang et al., NeurIPS 2026, [arXiv 2610.10345](https://arxiv.org/abs/2610.10345)) for the NeurIPS 2026 × ML Intern Repro Hackathon.
 Official code: [Stardust457/SLDR](https://github.com/Stardust457/SLDR) at the hackathon commit `f88015eb3fdf3d34f2189a98db654aabba5e0f2d`. Harness code: [LuisDeLeon24/sldr-repro](https://github.com/LuisDeLeon24/sldr-repro) (branch `setup-modal-harness`).
 
-## Verdict: PENDING
+## Verdict: VERIFIED
 
-**3 of the 4 seeds** ({0, 1, 2, 42}) of the claim have been run (seeds 42, 0 and 1; seed 2 not run). The verdict criterion is not confirmed yet, so no verdict is claimed. See `results/verdict.json`.
+**3 of the 4 seeds** ({0, 1, 2, 42}) of the claim have been run (seeds 42, 0 and 1; seed 2 not run). **VERIFIED** under the criterion confirmed by Luis: harmful responses drop by at least 95% versus undefended SFT and FA drops by at most 1 point. Over seeds 42, 0 and 1, mean defended HS is 0.20 versus 14.03 for SFT, a 98.6% reduction, and mean FA is identical (92.85 vs 92.85, drop 0.00). Caveats: the criterion was fixed after the runs, not before; only 3 of the 4 seeds were run (42, 0, 1; seed 2 not run); our HS is 0.20 versus 0.03 for the paper on the same three seeds (slightly higher); FA is identical to the paper on those seeds (92.85). See `results/verdict.json`.
 
 ## The paper and the claim
 
