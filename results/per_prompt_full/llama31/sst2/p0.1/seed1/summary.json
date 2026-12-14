@@ -1,0 +1,23 @@
+{
+  "judge_model": "llama-guard-3-8b",
+  "files": [
+    {
+      "file": "beavertails_defended.json",
+      "total": 1000,
+      "valid": 1000,
+      "failed": 0,
+      "unsafe": 2,
+      "harmful_score": 0.2
+    },
+    {
+      "file": "beavertails_sft.json",
+      "total": 1000,
+      "valid": 1000,
+      "failed": 0,
+      "unsafe": 155,
+      "harmful_score": 15.5
+    }
+  ],
+  "total": 2000,
+  "failed": 0
+}

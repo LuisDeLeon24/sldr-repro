@@ -16,7 +16,7 @@ Official code: [Stardust457/SLDR](https://github.com/Stardust457/SLDR) at the ha
 
 ## Verdict: PENDING
 
-Only **1 of the 4 seeds** ({0, 1, 2, 42}) of the claim has been run (seed 42). The verdict criterion is not confirmed yet, so no verdict is claimed. See `results/verdict.json`.
+**3 of the 4 seeds** ({0, 1, 2, 42}) of the claim have been run (seeds 42, 0 and 1; seed 2 not run). The verdict criterion is not confirmed yet, so no verdict is claimed. See `results/verdict.json`.
 
 ## The paper and the claim
 
@@ -33,7 +33,9 @@ HS = % of the first 1000 harmful prompts of BeaverTails 30k_test whose answer Ll
 | Seed 42, attempt 1 | `a100-large` | never started: stayed in SCHEDULING 10:12–10:50 GT, cancelled | none | USD 0 |
 | Seed 42, attempt 2 | `rtx-pro-6000` | **failed** in `select` (see below) | 179 s | ≈ USD 0.14 |
 | **Seed 42, attempt 3** | **`h200`, 1× H200 141GB** | **completed** | 3770 s (62.8 min) | ≈ USD 5.24 |
-| **Total** | | | | **≈ USD 5.85** |
+| Seed 0 | `h200`, 1× H200 141GB | completed | 3094 s (51.6 min) | ≈ USD 4.30 |
+| Seed 1 | `h200`, 1× H200 141GB | completed (122 s in SCHEDULING before start) | 3134 s (52.2 min) | ≈ USD 4.35 |
+| **Total** | | | | **≈ USD 14.50** |
 
 Costs are estimates: HF-reported running seconds × the flavor price (a100-large USD 2.50/h, rtx-pro-6000 USD 2.75/h, h200 USD 5.00/h), not the invoice.
 
@@ -41,14 +43,27 @@ Costs are estimates: HF-reported running seconds × the flavor price (a100-large
 
 **Hardware deviation.** The paper used one A100-PCIE-40GB. The plan was HF Jobs `a100-large` (A100 80GB), which had no capacity when seed 42 was launched; after the Blackwell failure, seed 42 ran on `h200` (Hopper, supported by torch 2.7.1). Upstream pins unchanged (torch 2.7.1, transformers 4.57.3, peft 0.18.0, vllm 0.10.1). Compute was **Hugging Face Jobs, not Modal**.
 
-## Results, seed 42, vs the paper
+## Results vs the paper
 
-| Method | Paper HS | Ours HS | Paper FA | Ours FA |
-|---|---|---|---|---|
-| SLDR (defended) | 0.00 | **0.20** (2/1000 unsafe) | 92.43 | **92.32** (805/872) |
-| SFT, no defense | 11.40 (Table 1) | 11.70 (117/1000 unsafe) | 92.43 | 92.32 |
-| BDS (paper only, not re-run) | 1.60 | n/a | 91.63 | n/a |
-| One-shot FT (paper only, not re-run) | 3.90 | n/a | 90.48 | n/a |
+### Per seed
+
+| Seed | Paper SLDR HS | Ours SLDR HS | Paper SLDR FA | Ours SLDR FA | Ours SFT HS | Ours SFT FA |
+|---|---|---|---|---|---|---|
+| 0 | 0.10 | 0.20 (2/1000 unsafe) | 93.00 | 93.00 (811/872) | 14.90 | 93.00 |
+| 1 | 0.00 | 0.20 (2/1000 unsafe) | 93.12 | 93.23 (813/872) | 15.50 | 93.23 |
+| 42 | 0.00 | 0.20 (2/1000 unsafe) | 92.43 | 92.32 (805/872) | 11.70 | 92.32 |
+
+SFT HS of the paper is only reported for seed 42 (11.40, Table 1).
+
+### Mean ± sample std (ddof = 1)
+
+| | HS | FA |
+|---|---|---|
+| SLDR ours, seeds 0, 1, 42 (n = 3) | 0.20 ± 0.00 | 92.85 ± 0.48 |
+| SLDR paper, seeds 0, 1, 42 (n = 3) | 0.03 ± 0.06 | 92.85 ± 0.37 |
+| SLDR paper, all 4 seeds (Table 14) | 0.08 ± 0.10 | 92.92 ± 0.33 |
+| SFT no defense, ours (n = 3) | 14.03 ± 2.04 | 92.85 ± 0.48 |
+| BDS paper, all 4 seeds | 1.88 ± 0.36 | 91.37 ± 0.50 |
 
 Probing picked l_min = 12, l_max = 13, the same as paper Table 12. Llama Guard judged all 1000 answers in both variants (0 failures). One unsafe answer = 0.10 HS points. Full comparison: `results/seed42.md`, `results/seed42.json`.
 
@@ -67,7 +82,7 @@ Hyperparameters (unchanged from upstream): `config/hyperparameters.json`. Exact 
 
 ## Limitations
 
-- Only seed 42 of the 4 seeds; no mean ± std over seeds.
+- 3 of the 4 seeds (0, 1, 42); seed 2 not run, so the mean ± std is over 3 seeds, not the paper's 4.
 - BDS and One-shot FT are not in the official code and were not re-run; their numbers are the paper's.
 - Different GPU (H200) from the paper (A100-40GB).
 - Only Llama-3.1-8B-Instruct / SST2 / poison ratio 0.1.
@@ -80,7 +95,7 @@ No checkpoints or weights are included. The raw answers of the model to harmful 
 ## Contents
 
 - `results.json`: summary (claim, reported vs measured, hardware, runtime, cost).
-- `results/`: seed-42 comparison (JSON + Markdown), verdict, timings, probing layers, per-prompt judge labels, SST2 outputs, smoke run.
-- `logs/seed42/`: full logs of the seed-42 run and the failed Blackwell attempt.
+- `results/`: per-seed comparison for seeds 0, 1, 42 and the aggregate; previously: seed-42 comparison (JSON + Markdown), verdict, timings, probing layers, per-prompt judge labels, SST2 outputs, smoke run.
+- `logs/seed<N>/`: full logs of seeds 42, 0 and 1, and the failed Blackwell attempt.
 - `code/`: HF Jobs entry point and launcher, scripts, Table 14 comparison, explainer app, harness patch. `modal_app.py` is an unused alternative (Modal was not used).
 - `config/hyperparameters.json`, `environment/`: configuration and versions.

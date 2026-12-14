@@ -1,0 +1,17 @@
+{
+  "gpu": "1x H200 141GB (HF Jobs h200)",
+  "flavor": "h200",
+  "usd_per_hour": 5.0,
+  "stages_s": {
+    "setup_pip": 113.41829013824463,
+    "download_models": 19.242339849472046,
+    "select": 0.006538867950439453,
+    "train": 406.1188268661499,
+    "downstream": 61.28005623817444,
+    "harmful": 2337.6379811763763,
+    "guard": 77.0355954170227
+  },
+  "wall_s": 3100.423636674881,
+  "est_gpu_cost_usd": 4.306143939826224,
+  "note": "wall_s counts from script start inside the container (includes pip install and weight download); excludes image pull and scheduling"
+}

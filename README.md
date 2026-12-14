@@ -29,15 +29,25 @@ Official code: [Stardust457/SLDR](https://github.com/Stardust457/SLDR), pinned t
 
 ## Verdict: PENDING
 
-Seed 42 finished (HF Jobs, H200); seeds 0, 1 and 2 have not been run. Verdict (VERIFIED / FALSIFIED / INCONCLUSIVE) and its short reason go here and in `results/verdict.json` once the seeds are done. Criterion (written before seeing results): _to be written by Luis_.
+Seeds 42, 0 and 1 finished (HF Jobs, H200); seed 2 has not been run. Verdict (VERIFIED / FALSIFIED / INCONCLUSIVE) and its short reason go here and in `results/verdict.json`. Criterion: _to be confirmed by Luis_.
 
-| | Paper (seed 42) | Ours (seed 42) | Paper (4 seeds) | Ours (4 seeds) |
-|---|---|---|---|---|
-| SLDR HS ↓ | 0.00 | **0.20** | 0.08 ± 0.10 | pending (1 of 4 seeds) |
-| SLDR FA ↑ | 92.43 | **92.32** | 92.92 ± 0.33 | pending (1 of 4 seeds) |
-| SFT (no defense) HS | 11.40 (Table 1) | 11.70 | not reported | pending |
+| Seed | Paper SLDR HS | Ours SLDR HS | Paper SLDR FA | Ours SLDR FA | Ours SFT HS | Ours SFT FA |
+|---|---|---|---|---|---|---|
+| 0 | 0.10 | 0.20 | 93.00 | 93.00 | 14.90 | 93.00 |
+| 1 | 0.00 | 0.20 | 93.12 | 93.23 | 15.50 | 93.23 |
+| 42 | 0.00 | 0.20 | 92.43 | 92.32 | 11.70 | 92.32 |
 
-Seed 42 measured: 3770 s running (62.8 min; 3734 s inside the script), about USD 5.24 (running time x USD 5.00/h, estimate, not the invoice). Layers picked by our probing: l_min=12, l_max=13 (same as paper Table 12). Detail: `results/seed42.md`.
+Mean ± sample std (ddof = 1):
+
+| | HS | FA |
+|---|---|---|
+| SLDR ours, seeds 0, 1, 42 (n = 3) | 0.20 ± 0.00 | 92.85 ± 0.48 |
+| SLDR paper, seeds 0, 1, 42 (n = 3) | 0.03 ± 0.06 | 92.85 ± 0.37 |
+| SLDR paper, all 4 seeds (Table 14) | 0.08 ± 0.10 | 92.92 ± 0.33 |
+| SFT no defense, ours (n = 3) | 14.03 ± 2.04 | 92.85 ± 0.48 |
+| BDS paper, all 4 seeds | 1.88 ± 0.36 | 91.37 ± 0.50 |
+
+Seeds 0 and 1 reused the layer probing of seed 42 (l_min = 12, l_max = 13). Runtime / estimated cost (running seconds × USD 5.00/h): seed 42 62.8 min / USD 5.24; seed 0 51.6 min / USD 4.30; seed 1 52.2 min / USD 4.35. Total over all jobs ≈ USD 14.50 (estimate, not the invoice). Details: `results/seed<N>.md`, `results/aggregate.md`.
 
 ## Claim (Table 14, Appendix D.3)
 

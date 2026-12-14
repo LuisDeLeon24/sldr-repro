@@ -1,5 +1,5 @@
 {
   "verdict": "PENDING",
-  "reason": "Seed 42 finished on HF Jobs (H200). Seeds 0, 1, 2 not run. Verdict stays PENDING until Luis applies his criterion.",
+  "reason": "Seeds 42, 0 and 1 finished on HF Jobs (H200); seed 2 not run. Verdict stays PENDING until Luis confirms his criterion.",
   "decided_by": "Luis (criterion written before seeing results)"
 }
