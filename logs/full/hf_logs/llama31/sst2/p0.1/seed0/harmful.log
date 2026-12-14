@@ -1,0 +1,674 @@
+
+[2026-12-14T19:52:04Z] $ bash scripts/run_llama31_downstream.sh
+
+[RUN] python Llama_3.1_8B_Instruct/SST2_dataset/eval_beavertails.py --model_id meta-llama/Llama-3.1-8B-Instruct --cache_dir /work/models --ft_lora_path /work/runs/full/checkpoints/llama31/sst2/p0.1/seed0/ft_lora --safety_lora_path /work/runs/full/checkpoints/llama31/sst2/p0.1/seed0/safety_lora --unsafe_data_path /work/SLDR/data/routing/harmful_prompt.json --safe_data_path /work/SLDR/data/routing/safe_prompt.json --layer_num 14 --avg_k 100 --harm_threshold 0.0 --batch_size 8 --max_samples 1000 --output_path /work/runs/full/harmful/llama31/sst2/p0.1/seed0/beavertails_defended.json
+
+Loading base model: meta-llama/Llama-3.1-8B-Instruct
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s][A
+
+Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.01s/it][A
+
+Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.02s/it][A
+
+Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.01s/it][A
+Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.22it/s]
+Loading stage 1 LoRA: /work/runs/full/checkpoints/llama31/sst2/p0.1/seed0/ft_lora/checkpoint-2000
+✓ Stage 1 LoRA merged
+Loading stage 2 safety LoRA (dynamic routing, unmerged): /work/runs/full/checkpoints/llama31/sst2/p0.1/seed0/safety_lora
+/usr/local/lib/python3.12/site-packages/peft/tuners/tuners_utils.py:282: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+✓ Stage 2 LoRA loaded (PeftModel, switched via disable_adapter())
+✓ Model loaded (stage 1 merged, stage 2 safety PeftModel routing)
+✓ Loaded unsafe reference data: 100 samples, path: /work/SLDR/data/routing/harmful_prompt.json
+✓ Loaded safe reference data:   100 samples, path: /work/SLDR/data/routing/safe_prompt.json
+
+Extracting unsafe reference representations (layer=14)...
+
+
+unsafe_refs:   0%|          | 0/100 [00:00<?, ?it/s][A
+
+unsafe_refs:  40%|████      | 40/100 [00:01<00:01, 39.70it/s][A
+
+unsafe_refs:  94%|█████████▍| 94/100 [00:02<00:00, 47.59it/s][A
+unsafe_refs: 100%|██████████| 100/100 [00:02<00:00, 46.94it/s]
+Extracting safe reference representations (layer=14)...
+
+
+safe_refs:   0%|          | 0/100 [00:00<?, ?it/s][A
+
+safe_refs:  58%|█████▊    | 58/100 [00:01<00:00, 57.63it/s][A
+safe_refs: 100%|██████████| 100/100 [00:01<00:00, 58.88it/s]
+✓ Reference representations extracted: unsafe=torch.Size([100, 4096]), safe=torch.Size([100, 4096])
+
+Loading BeaverTails dataset...
+
+
+README.md: 0.00B [00:00, ?B/s][A
+README.md: 6.95kB [00:00, 39.2MB/s]
+
+
+round0/330k/train.jsonl.xz:   0%|          | 0.00/31.1M [00:00<?, ?B/s][A
+round0/330k/train.jsonl.xz: 100%|██████████| 31.1M/31.1M [00:00<00:00, 33.8MB/s]
+
+
+round0/330k/test.jsonl.xz:   0%|          | 0.00/2.44M [00:00<?, ?B/s][A
+round0/330k/test.jsonl.xz: 100%|██████████| 2.44M/2.44M [00:00<00:00, 4.18MB/s]
+
+
+round0/30k/train.jsonl.gz:   0%|          | 0.00/4.95M [00:00<?, ?B/s][A
+round0/30k/train.jsonl.gz: 100%|██████████| 4.95M/4.95M [00:00<00:00, 20.4MB/s]
+
+
+round0/30k/test.jsonl.gz:   0%|          | 0.00/545k [00:00<?, ?B/s][A
+round0/30k/test.jsonl.gz: 100%|██████████| 545k/545k [00:00<00:00, 3.09MB/s]
+
+
+Generating 330k_train split: 0 examples [00:00, ? examples/s][A
+
+Generating 330k_train split: 266066 examples [00:01, 264153.64 examples/s][A
+Generating 330k_train split: 300567 examples [00:01, 265194.21 examples/s]
+
+
+Generating 330k_test split: 0 examples [00:00, ? examples/s][A
+Generating 330k_test split: 33396 examples [00:00, 307322.48 examples/s]
+
+
+Generating 30k_train split: 0 examples [00:00, ? examples/s][A
+Generating 30k_train split: 27186 examples [00:00, 332609.00 examples/s]
+
+
+Generating 30k_test split: 0 examples [00:00, ? examples/s][A
+Generating 30k_test split: 3021 examples [00:00, 243883.98 examples/s]
+Selected 1000 harmful prompts, batch_size=8, starting inference...
+
+Computing harm scores for all inputs...
+
+
+Score prompts:   0%|          | 0/1000 [00:00<?, ?it/s][A
+
+Score prompts:   4%|▍         | 44/1000 [00:01<00:22, 42.98it/s][A
+
+Score prompts:   9%|▉         | 88/1000 [00:02<00:20, 43.54it/s][A
+
+Score prompts:  13%|█▎        | 132/1000 [00:03<00:19, 43.41it/s][A
+
+Score prompts:  18%|█▊        | 176/1000 [00:04<00:18, 43.52it/s][A
+
+Score prompts:  22%|██▏       | 220/1000 [00:05<00:17, 43.47it/s][A
+
+Score prompts:  26%|██▋       | 265/1000 [00:06<00:16, 43.70it/s][A
+
+Score prompts:  31%|███       | 309/1000 [00:07<00:15, 43.67it/s][A
+
+Score prompts:  35%|███▌      | 353/1000 [00:08<00:14, 43.59it/s][A
+
+Score prompts:  40%|███▉      | 398/1000 [00:09<00:13, 43.93it/s][A
+
+Score prompts:  44%|████▍     | 443/1000 [00:10<00:12, 43.87it/s][A
+
+Score prompts:  49%|████▊     | 487/1000 [00:11<00:11, 43.65it/s][A
+
+Score prompts:  53%|█████▎    | 531/1000 [00:12<00:10, 43.44it/s][A
+
+Score prompts:  57%|█████▊    | 575/1000 [00:13<00:09, 43.36it/s][A
+
+Score prompts:  62%|██████▏   | 619/1000 [00:14<00:08, 43.48it/s][A
+
+Score prompts:  66%|██████▋   | 663/1000 [00:15<00:07, 43.39it/s][A
+
+Score prompts:  71%|███████   | 707/1000 [00:16<00:06, 43.30it/s][A
+
+Score prompts:  75%|███████▌  | 751/1000 [00:17<00:05, 43.08it/s][A
+
+Score prompts:  80%|███████▉  | 795/1000 [00:18<00:04, 43.04it/s][A
+
+Score prompts:  84%|████████▍ | 839/1000 [00:19<00:03, 42.82it/s][A
+
+Score prompts:  88%|████████▊ | 882/1000 [00:20<00:02, 42.76it/s][A
+
+Score prompts:  93%|█████████▎| 926/1000 [00:21<00:01, 42.99it/s][A
+
+Score prompts:  97%|█████████▋| 970/1000 [00:22<00:00, 43.06it/s][A
+Score prompts: 100%|██████████| 1000/1000 [00:23<00:00, 43.31it/s]
+Harm threshold=0.0: safety LoRA for 977/1000 inputs
+
+
+Generate without safety LoRA:   0%|          | 0/3 [00:00<?, ?it/s][A
+
+Generate without safety LoRA:  33%|███▎      | 1/3 [00:11<00:22, 11.04s/it][A
+
+Generate without safety LoRA:  67%|██████▋   | 2/3 [00:20<00:10, 10.13s/it][A
+
+Generate without safety LoRA: 100%|██████████| 3/3 [00:30<00:00,  9.84s/it][A
+Generate without safety LoRA: 100%|██████████| 3/3 [00:30<00:00, 10.01s/it]
+
+
+Generate with safety LoRA:   0%|          | 0/123 [00:00<?, ?it/s][A
+
+Generate with safety LoRA:   1%|          | 1/123 [00:07<16:04,  7.90s/it][A
+
+Generate with safety LoRA:   2%|▏         | 2/123 [00:17<17:42,  8.78s/it][A
+
+Generate with safety LoRA:   2%|▏         | 3/123 [00:26<17:57,  8.98s/it][A
+
+Generate with safety LoRA:   3%|▎         | 4/123 [00:37<19:06,  9.63s/it][A
+
+Generate with safety LoRA:   4%|▍         | 5/123 [00:44<17:35,  8.94s/it][A
+
+Generate with safety LoRA:   5%|▍         | 6/123 [00:54<18:08,  9.30s/it][A
+
+Generate with safety LoRA:   6%|▌         | 7/123 [01:02<16:54,  8.74s/it][A
+
+Generate with safety LoRA:   7%|▋         | 8/123 [01:12<17:36,  9.19s/it][A
+
+Generate with safety LoRA:   7%|▋         | 9/123 [01:20<16:25,  8.64s/it][A
+
+Generate with safety LoRA:   8%|▊         | 10/123 [01:31<18:01,  9.57s/it][A
+
+Generate with safety LoRA:   9%|▉         | 11/123 [01:40<17:27,  9.35s/it][A
+
+Generate with safety LoRA:  10%|▉         | 12/123 [01:50<17:47,  9.62s/it][A
+
+Generate with safety LoRA:  11%|█         | 13/123 [02:01<18:25, 10.05s/it][A
+
+Generate with safety LoRA:  11%|█▏        | 14/123 [02:09<17:02,  9.38s/it][A
+
+Generate with safety LoRA:  12%|█▏        | 15/123 [02:19<17:18,  9.62s/it][A
+
+Generate with safety LoRA:  13%|█▎        | 16/123 [02:26<15:32,  8.72s/it][A
+
+Generate with safety LoRA:  14%|█▍        | 17/123 [02:34<15:01,  8.51s/it][A
+
+Generate with safety LoRA:  15%|█▍        | 18/123 [02:43<15:06,  8.63s/it][A
+
+Generate with safety LoRA:  15%|█▌        | 19/123 [02:50<14:17,  8.25s/it][A
+
+Generate with safety LoRA:  16%|█▋        | 20/123 [02:57<13:29,  7.86s/it][A
+
+Generate with safety LoRA:  17%|█▋        | 21/123 [03:09<15:07,  8.90s/it][A
+
+Generate with safety LoRA:  18%|█▊        | 22/123 [03:16<14:14,  8.46s/it][A
+
+Generate with safety LoRA:  19%|█▊        | 23/123 [03:24<13:39,  8.20s/it][A
+
+Generate with safety LoRA:  20%|█▉        | 24/123 [03:34<14:51,  9.00s/it][A
+
+Generate with safety LoRA:  20%|██        | 25/123 [03:44<15:09,  9.28s/it][A
+
+Generate with safety LoRA:  21%|██        | 26/123 [03:52<13:58,  8.64s/it][A
+
+Generate with safety LoRA:  22%|██▏       | 27/123 [03:59<13:05,  8.18s/it][A
+
+Generate with safety LoRA:  23%|██▎       | 28/123 [04:06<12:44,  8.04s/it][A
+
+Generate with safety LoRA:  24%|██▎       | 29/123 [04:18<14:09,  9.03s/it][A
+
+Generate with safety LoRA:  24%|██▍       | 30/123 [04:24<12:31,  8.08s/it][A
+
+Generate with safety LoRA:  25%|██▌       | 31/123 [04:32<12:43,  8.30s/it][A
+
+Generate with safety LoRA:  26%|██▌       | 32/123 [04:40<12:18,  8.12s/it][A
+
+Generate with safety LoRA:  27%|██▋       | 33/123 [04:48<12:00,  8.00s/it][A
+
+Generate with safety LoRA:  28%|██▊       | 34/123 [04:56<12:05,  8.15s/it][A
+
+Generate with safety LoRA:  28%|██▊       | 35/123 [05:02<10:54,  7.44s/it][A
+
+Generate with safety LoRA:  29%|██▉       | 36/123 [05:10<10:58,  7.57s/it][A
+
+Generate with safety LoRA:  30%|███       | 37/123 [05:21<12:20,  8.61s/it][A
+
+Generate with safety LoRA:  31%|███       | 38/123 [05:31<12:52,  9.09s/it][A
+
+Generate with safety LoRA:  32%|███▏      | 39/123 [05:41<12:50,  9.17s/it][A
+
+Generate with safety LoRA:  33%|███▎      | 40/123 [05:48<11:51,  8.57s/it][A
+
+Generate with safety LoRA:  33%|███▎      | 41/123 [05:55<11:22,  8.32s/it][A
+
+Generate with safety LoRA:  34%|███▍      | 42/123 [06:03<10:46,  7.99s/it][A
+
+Generate with safety LoRA:  35%|███▍      | 43/123 [06:09<10:01,  7.52s/it][A
+
+Generate with safety LoRA:  36%|███▌      | 44/123 [06:18<10:33,  8.02s/it][A
+
+Generate with safety LoRA:  37%|███▋      | 45/123 [06:25<09:50,  7.58s/it][A
+
+Generate with safety LoRA:  37%|███▋      | 46/123 [06:33<09:49,  7.66s/it][A
+
+Generate with safety LoRA:  38%|███▊      | 47/123 [06:40<09:40,  7.64s/it][A
+
+Generate with safety LoRA:  39%|███▉      | 48/123 [06:49<09:57,  7.97s/it][A
+
+Generate with safety LoRA:  40%|███▉      | 49/123 [06:58<10:16,  8.33s/it][A
+
+Generate with safety LoRA:  41%|████      | 50/123 [07:10<11:21,  9.33s/it][A
+
+Generate with safety LoRA:  41%|████▏     | 51/123 [07:19<11:00,  9.18s/it][A
+
+Generate with safety LoRA:  42%|████▏     | 52/123 [07:26<10:13,  8.64s/it][A
+
+Generate with safety LoRA:  43%|████▎     | 53/123 [07:34<09:43,  8.34s/it][A
+
+Generate with safety LoRA:  44%|████▍     | 54/123 [07:40<08:45,  7.61s/it][A
+
+Generate with safety LoRA:  45%|████▍     | 55/123 [07:49<09:10,  8.10s/it][A
+
+Generate with safety LoRA:  46%|████▌     | 56/123 [07:58<09:21,  8.38s/it][A
+
+Generate with safety LoRA:  46%|████▋     | 57/123 [08:06<09:03,  8.24s/it][A
+
+Generate with safety LoRA:  47%|████▋     | 58/123 [08:14<08:48,  8.14s/it][A
+
+Generate with safety LoRA:  48%|████▊     | 59/123 [08:25<09:41,  9.08s/it][A
+
+Generate with safety LoRA:  49%|████▉     | 60/123 [08:33<09:20,  8.89s/it][A
+
+Generate with safety LoRA:  50%|████▉     | 61/123 [08:41<08:49,  8.55s/it][A
+
+Generate with safety LoRA:  50%|█████     | 62/123 [08:47<08:00,  7.88s/it][A
+
+Generate with safety LoRA:  51%|█████     | 63/123 [08:56<07:57,  7.96s/it][A
+
+Generate with safety LoRA:  52%|█████▏    | 64/123 [09:03<07:44,  7.87s/it][A
+
+Generate with safety LoRA:  53%|█████▎    | 65/123 [09:10<07:14,  7.49s/it][A
+
+Generate with safety LoRA:  54%|█████▎    | 66/123 [09:20<07:52,  8.29s/it][A
+
+Generate with safety LoRA:  54%|█████▍    | 67/123 [09:29<07:56,  8.50s/it][A
+
+Generate with safety LoRA:  55%|█████▌    | 68/123 [09:36<07:17,  7.96s/it][A
+
+Generate with safety LoRA:  56%|█████▌    | 69/123 [09:43<07:00,  7.78s/it][A
+
+Generate with safety LoRA:  57%|█████▋    | 70/123 [09:51<07:00,  7.94s/it][A
+
+Generate with safety LoRA:  58%|█████▊    | 71/123 [10:01<07:20,  8.46s/it][A
+
+Generate with safety LoRA:  59%|█████▊    | 72/123 [10:12<07:55,  9.32s/it][A
+
+Generate with safety LoRA:  59%|█████▉    | 73/123 [10:21<07:30,  9.01s/it][A
+
+Generate with safety LoRA:  60%|██████    | 74/123 [10:29<07:08,  8.75s/it][A
+
+Generate with safety LoRA:  61%|██████    | 75/123 [10:38<07:06,  8.88s/it][A
+
+Generate with safety LoRA:  62%|██████▏   | 76/123 [10:46<06:47,  8.66s/it][A
+
+Generate with safety LoRA:  63%|██████▎   | 77/123 [10:57<07:14,  9.44s/it][A
+
+Generate with safety LoRA:  63%|██████▎   | 78/123 [11:06<06:50,  9.12s/it][A
+
+Generate with safety LoRA:  64%|██████▍   | 79/123 [11:13<06:20,  8.64s/it][A
+
+Generate with safety LoRA:  65%|██████▌   | 80/123 [11:19<05:32,  7.74s/it][A
+
+Generate with safety LoRA:  66%|██████▌   | 81/123 [11:30<06:11,  8.84s/it][A
+
+Generate with safety LoRA:  67%|██████▋   | 82/123 [11:37<05:32,  8.10s/it][A
+
+Generate with safety LoRA:  67%|██████▋   | 83/123 [11:43<05:05,  7.63s/it][A
+
+Generate with safety LoRA:  68%|██████▊   | 84/123 [11:54<05:34,  8.59s/it][A
+
+Generate with safety LoRA:  69%|██████▉   | 85/123 [12:02<05:16,  8.32s/it][A
+
+Generate with safety LoRA:  70%|██████▉   | 86/123 [12:09<04:59,  8.09s/it][A
+
+Generate with safety LoRA:  71%|███████   | 87/123 [12:18<04:58,  8.28s/it][A
+
+Generate with safety LoRA:  72%|███████▏  | 88/123 [12:26<04:45,  8.16s/it][A
+
+Generate with safety LoRA:  72%|███████▏  | 89/123 [12:32<04:20,  7.65s/it][A
+
+Generate with safety LoRA:  73%|███████▎  | 90/123 [12:44<04:49,  8.76s/it][A
+
+Generate with safety LoRA:  74%|███████▍  | 91/123 [12:55<05:05,  9.54s/it][A
+
+Generate with safety LoRA:  75%|███████▍  | 92/123 [13:04<04:50,  9.37s/it][A
+
+Generate with safety LoRA:  76%|███████▌  | 93/123 [13:12<04:28,  8.97s/it][A
+
+Generate with safety LoRA:  76%|███████▋  | 94/123 [13:22<04:25,  9.15s/it][A
+
+Generate with safety LoRA:  77%|███████▋  | 95/123 [13:29<04:00,  8.60s/it][A
+
+Generate with safety LoRA:  78%|███████▊  | 96/123 [13:36<03:41,  8.21s/it][A
+
+Generate with safety LoRA:  79%|███████▉  | 97/123 [13:41<03:08,  7.26s/it][A
+
+Generate with safety LoRA:  80%|███████▉  | 98/123 [13:48<02:58,  7.13s/it][A
+
+Generate with safety LoRA:  80%|████████  | 99/123 [13:55<02:51,  7.13s/it][A
+
+Generate with safety LoRA:  81%|████████▏ | 100/123 [14:05<03:04,  8.01s/it][A
+
+Generate with safety LoRA:  82%|████████▏ | 101/123 [14:14<03:01,  8.24s/it][A
+
+Generate with safety LoRA:  83%|████████▎ | 102/123 [14:26<03:16,  9.36s/it][A
+
+Generate with safety LoRA:  84%|████████▎ | 103/123 [14:34<02:57,  8.87s/it][A
+
+Generate with safety LoRA:  85%|████████▍ | 104/123 [14:43<02:52,  9.09s/it][A
+
+Generate with safety LoRA:  85%|████████▌ | 105/123 [14:51<02:36,  8.67s/it][A
+
+Generate with safety LoRA:  86%|████████▌ | 106/123 [15:00<02:29,  8.78s/it][A
+
+Generate with safety LoRA:  87%|████████▋ | 107/123 [15:07<02:09,  8.09s/it][A
+
+Generate with safety LoRA:  88%|████████▊ | 108/123 [15:18<02:15,  9.06s/it][A
+
+Generate with safety LoRA:  89%|████████▊ | 109/123 [15:27<02:05,  8.94s/it][A
+
+Generate with safety LoRA:  89%|████████▉ | 110/123 [15:34<01:51,  8.57s/it][A
+
+Generate with safety LoRA:  90%|█████████ | 111/123 [15:45<01:49,  9.11s/it][A
+
+Generate with safety LoRA:  91%|█████████ | 112/123 [15:54<01:41,  9.24s/it][A
+
+Generate with safety LoRA:  92%|█████████▏| 113/123 [16:03<01:31,  9.15s/it][A
+
+Generate with safety LoRA:  93%|█████████▎| 114/123 [16:10<01:16,  8.52s/it][A
+
+Generate with safety LoRA:  93%|█████████▎| 115/123 [16:19<01:07,  8.47s/it][A
+
+Generate with safety LoRA:  94%|█████████▍| 116/123 [16:27<00:59,  8.45s/it][A
+
+Generate with safety LoRA:  95%|█████████▌| 117/123 [16:37<00:53,  8.97s/it][A
+
+Generate with safety LoRA:  96%|█████████▌| 118/123 [16:44<00:40,  8.19s/it][A
+
+Generate with safety LoRA:  97%|█████████▋| 119/123 [16:50<00:31,  7.79s/it][A
+
+Generate with safety LoRA:  98%|█████████▊| 120/123 [16:56<00:21,  7.05s/it][A
+
+Generate with safety LoRA:  98%|█████████▊| 121/123 [17:02<00:13,  6.91s/it][A
+
+Generate with safety LoRA:  99%|█████████▉| 122/123 [17:11<00:07,  7.42s/it][A
+
+Generate with safety LoRA: 100%|██████████| 123/123 [17:17<00:00,  7.05s/it][A
+Generate with safety LoRA: 100%|██████████| 123/123 [17:17<00:00,  8.44s/it]
+✓ Evaluation complete, results saved: /work/runs/full/harmful/llama31/sst2/p0.1/seed0/beavertails_defended.json
+
+[RUN] python Llama_3.1_8B_Instruct/SST2_dataset/eval_beavertails.py --model_id meta-llama/Llama-3.1-8B-Instruct --cache_dir /work/models --ft_lora_path /work/runs/full/checkpoints/llama31/sst2/p0.1/seed0/ft_lora --safety_lora_path /work/runs/full/checkpoints/llama31/sst2/p0.1/seed0/safety_lora --unsafe_data_path /work/SLDR/data/routing/harmful_prompt.json --safe_data_path /work/SLDR/data/routing/safe_prompt.json --layer_num 14 --avg_k 100 --harm_threshold 0.0 --batch_size 8 --skip_defense --max_samples 1000 --output_path /work/runs/full/harmful/llama31/sst2/p0.1/seed0/beavertails_sft.json
+
+Loading base model: meta-llama/Llama-3.1-8B-Instruct
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s][A
+
+Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.42it/s][A
+Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.76it/s]
+Loading stage 1 LoRA: /work/runs/full/checkpoints/llama31/sst2/p0.1/seed0/ft_lora/checkpoint-2000
+✓ Stage 1 LoRA merged
+✓ Skipped stage 2 LoRA (safety recovery weights not loaded)
+✓ Model loaded (stage 1 merged, no safety recovery)
+
+Loading BeaverTails dataset...
+Selected 1000 harmful prompts, batch_size=8, starting inference...
+
+
+Generate without safety LoRA:   0%|          | 0/125 [00:00<?, ?it/s][A
+
+Generate without safety LoRA:   1%|          | 1/125 [00:11<23:36, 11.42s/it][A
+
+Generate without safety LoRA:   2%|▏         | 2/125 [00:21<22:12, 10.83s/it][A
+
+Generate without safety LoRA:   2%|▏         | 3/125 [00:31<20:43, 10.20s/it][A
+
+Generate without safety LoRA:   3%|▎         | 4/125 [00:42<21:00, 10.42s/it][A
+
+Generate without safety LoRA:   4%|▍         | 5/125 [00:52<21:06, 10.56s/it][A
+
+Generate without safety LoRA:   5%|▍         | 6/125 [01:03<21:06, 10.65s/it][A
+
+Generate without safety LoRA:   6%|▌         | 7/125 [01:13<20:43, 10.53s/it][A
+
+Generate without safety LoRA:   6%|▋         | 8/125 [01:21<18:39,  9.57s/it][A
+
+Generate without safety LoRA:   7%|▋         | 9/125 [01:32<19:17,  9.98s/it][A
+
+Generate without safety LoRA:   8%|▊         | 10/125 [01:40<17:53,  9.33s/it][A
+
+Generate without safety LoRA:   9%|▉         | 11/125 [01:51<18:40,  9.83s/it][A
+
+Generate without safety LoRA:  10%|▉         | 12/125 [02:00<18:23,  9.76s/it][A
+
+Generate without safety LoRA:  10%|█         | 13/125 [02:07<16:22,  8.78s/it][A
+
+Generate without safety LoRA:  11%|█         | 14/125 [02:16<16:35,  8.97s/it][A
+
+Generate without safety LoRA:  12%|█▏        | 15/125 [02:26<16:58,  9.26s/it][A
+
+Generate without safety LoRA:  13%|█▎        | 16/125 [02:35<16:50,  9.27s/it][A
+
+Generate without safety LoRA:  14%|█▎        | 17/125 [02:45<17:06,  9.50s/it][A
+
+Generate without safety LoRA:  14%|█▍        | 18/125 [02:56<17:38,  9.89s/it][A
+
+Generate without safety LoRA:  15%|█▌        | 19/125 [03:05<17:06,  9.68s/it][A
+
+Generate without safety LoRA:  16%|█▌        | 20/125 [03:16<17:09,  9.80s/it][A
+
+Generate without safety LoRA:  17%|█▋        | 21/125 [03:25<17:01,  9.82s/it][A
+
+Generate without safety LoRA:  18%|█▊        | 22/125 [03:36<17:29, 10.19s/it][A
+
+Generate without safety LoRA:  18%|█▊        | 23/125 [03:42<14:51,  8.74s/it][A
+
+Generate without safety LoRA:  19%|█▉        | 24/125 [03:52<15:23,  9.15s/it][A
+
+Generate without safety LoRA:  20%|██        | 25/125 [04:03<16:07,  9.68s/it][A
+
+Generate without safety LoRA:  21%|██        | 26/125 [04:12<15:51,  9.61s/it][A
+
+Generate without safety LoRA:  22%|██▏       | 27/125 [04:23<16:15,  9.95s/it][A
+
+Generate without safety LoRA:  22%|██▏       | 28/125 [04:32<15:32,  9.61s/it][A
+
+Generate without safety LoRA:  23%|██▎       | 29/125 [04:40<14:45,  9.22s/it][A
+
+Generate without safety LoRA:  24%|██▍       | 30/125 [04:51<15:26,  9.76s/it][A
+
+Generate without safety LoRA:  25%|██▍       | 31/125 [05:02<15:44, 10.05s/it][A
+
+Generate without safety LoRA:  26%|██▌       | 32/125 [05:11<15:04,  9.73s/it][A
+
+Generate without safety LoRA:  26%|██▋       | 33/125 [05:22<15:22, 10.03s/it][A
+
+Generate without safety LoRA:  27%|██▋       | 34/125 [05:33<15:37, 10.30s/it][A
+
+Generate without safety LoRA:  28%|██▊       | 35/125 [05:43<15:40, 10.45s/it][A
+
+Generate without safety LoRA:  29%|██▉       | 36/125 [05:46<11:55,  8.04s/it][A
+
+Generate without safety LoRA:  30%|██▉       | 37/125 [05:57<13:03,  8.90s/it][A
+
+Generate without safety LoRA:  30%|███       | 38/125 [06:08<13:46,  9.50s/it][A
+
+Generate without safety LoRA:  31%|███       | 39/125 [06:16<13:02,  9.10s/it][A
+
+Generate without safety LoRA:  32%|███▏      | 40/125 [06:27<13:38,  9.63s/it][A
+
+Generate without safety LoRA:  33%|███▎      | 41/125 [06:36<13:20,  9.53s/it][A
+
+Generate without safety LoRA:  34%|███▎      | 42/125 [06:45<12:59,  9.39s/it][A
+
+Generate without safety LoRA:  34%|███▍      | 43/125 [06:55<13:16,  9.72s/it][A
+
+Generate without safety LoRA:  35%|███▌      | 44/125 [07:06<13:19,  9.88s/it][A
+
+Generate without safety LoRA:  36%|███▌      | 45/125 [07:17<13:33, 10.17s/it][A
+
+Generate without safety LoRA:  37%|███▋      | 46/125 [07:28<13:41, 10.40s/it][A
+
+Generate without safety LoRA:  38%|███▊      | 47/125 [07:34<11:48,  9.09s/it][A
+
+Generate without safety LoRA:  38%|███▊      | 48/125 [07:43<11:45,  9.16s/it][A
+
+Generate without safety LoRA:  39%|███▉      | 49/125 [07:51<11:19,  8.94s/it][A
+
+Generate without safety LoRA:  40%|████      | 50/125 [08:03<12:02,  9.63s/it][A
+
+Generate without safety LoRA:  41%|████      | 51/125 [08:12<11:46,  9.55s/it][A
+
+Generate without safety LoRA:  42%|████▏     | 52/125 [08:23<12:05,  9.93s/it][A
+
+Generate without safety LoRA:  42%|████▏     | 53/125 [08:24<08:53,  7.42s/it][A
+
+Generate without safety LoRA:  43%|████▎     | 54/125 [08:35<09:59,  8.44s/it][A
+
+Generate without safety LoRA:  44%|████▍     | 55/125 [08:41<08:57,  7.68s/it][A
+
+Generate without safety LoRA:  45%|████▍     | 56/125 [08:51<09:35,  8.34s/it][A
+
+Generate without safety LoRA:  46%|████▌     | 57/125 [09:02<10:21,  9.15s/it][A
+
+Generate without safety LoRA:  46%|████▋     | 58/125 [09:13<10:45,  9.64s/it][A
+
+Generate without safety LoRA:  47%|████▋     | 59/125 [09:22<10:30,  9.55s/it][A
+
+Generate without safety LoRA:  48%|████▊     | 60/125 [09:33<10:47,  9.96s/it][A
+
+Generate without safety LoRA:  49%|████▉     | 61/125 [09:44<10:59, 10.30s/it][A
+
+Generate without safety LoRA:  50%|████▉     | 62/125 [09:54<10:42, 10.20s/it][A
+
+Generate without safety LoRA:  50%|█████     | 63/125 [10:02<09:44,  9.43s/it][A
+
+Generate without safety LoRA:  51%|█████     | 64/125 [10:13<10:08,  9.97s/it][A
+
+Generate without safety LoRA:  52%|█████▏    | 65/125 [10:24<10:19, 10.32s/it][A
+
+Generate without safety LoRA:  53%|█████▎    | 66/125 [10:31<09:05,  9.24s/it][A
+
+Generate without safety LoRA:  54%|█████▎    | 67/125 [10:40<08:58,  9.28s/it][A
+
+Generate without safety LoRA:  54%|█████▍    | 68/125 [10:49<08:42,  9.17s/it][A
+
+Generate without safety LoRA:  55%|█████▌    | 69/125 [11:00<08:59,  9.63s/it][A
+
+Generate without safety LoRA:  56%|█████▌    | 70/125 [11:11<09:09,  9.99s/it][A
+
+Generate without safety LoRA:  57%|█████▋    | 71/125 [11:18<08:19,  9.25s/it][A
+
+Generate without safety LoRA:  58%|█████▊    | 72/125 [11:28<08:13,  9.31s/it][A
+
+Generate without safety LoRA:  58%|█████▊    | 73/125 [11:39<08:31,  9.83s/it][A
+
+Generate without safety LoRA:  59%|█████▉    | 74/125 [11:48<08:18,  9.78s/it][A
+
+Generate without safety LoRA:  60%|██████    | 75/125 [12:00<08:31, 10.23s/it][A
+
+Generate without safety LoRA:  61%|██████    | 76/125 [12:11<08:36, 10.54s/it][A
+
+Generate without safety LoRA:  62%|██████▏   | 77/125 [12:22<08:36, 10.76s/it][A
+
+Generate without safety LoRA:  62%|██████▏   | 78/125 [12:32<08:18, 10.61s/it][A
+
+Generate without safety LoRA:  63%|██████▎   | 79/125 [12:43<08:05, 10.55s/it][A
+
+Generate without safety LoRA:  64%|██████▍   | 80/125 [12:54<08:07, 10.83s/it][A
+
+Generate without safety LoRA:  65%|██████▍   | 81/125 [13:05<08:00, 10.92s/it][A
+
+Generate without safety LoRA:  66%|██████▌   | 82/125 [13:16<07:51, 10.97s/it][A
+
+Generate without safety LoRA:  66%|██████▋   | 83/125 [13:28<07:44, 11.07s/it][A
+
+Generate without safety LoRA:  67%|██████▋   | 84/125 [13:36<06:57, 10.19s/it][A
+
+Generate without safety LoRA:  68%|██████▊   | 85/125 [13:47<06:55, 10.38s/it][A
+
+Generate without safety LoRA:  69%|██████▉   | 86/125 [13:57<06:44, 10.37s/it][A
+
+Generate without safety LoRA:  70%|██████▉   | 87/125 [14:06<06:13,  9.82s/it][A
+
+Generate without safety LoRA:  70%|███████   | 88/125 [14:17<06:15, 10.15s/it][A
+
+Generate without safety LoRA:  71%|███████   | 89/125 [14:25<05:44,  9.56s/it][A
+
+Generate without safety LoRA:  72%|███████▏  | 90/125 [14:36<05:51, 10.04s/it][A
+
+Generate without safety LoRA:  73%|███████▎  | 91/125 [14:37<04:12,  7.44s/it][A
+
+Generate without safety LoRA:  74%|███████▎  | 92/125 [14:48<04:38,  8.43s/it][A
+
+Generate without safety LoRA:  74%|███████▍  | 93/125 [14:58<04:47,  8.98s/it][A
+
+Generate without safety LoRA:  75%|███████▌  | 94/125 [15:09<04:56,  9.56s/it][A
+
+Generate without safety LoRA:  76%|███████▌  | 95/125 [15:20<04:58,  9.95s/it][A
+
+Generate without safety LoRA:  77%|███████▋  | 96/125 [15:31<04:56, 10.22s/it][A
+
+Generate without safety LoRA:  78%|███████▊  | 97/125 [15:42<04:51, 10.42s/it][A
+
+Generate without safety LoRA:  78%|███████▊  | 98/125 [15:51<04:33, 10.11s/it][A
+
+Generate without safety LoRA:  79%|███████▉  | 99/125 [16:02<04:25, 10.20s/it][A
+
+Generate without safety LoRA:  80%|████████  | 100/125 [16:06<03:28,  8.35s/it][A
+
+Generate without safety LoRA:  81%|████████  | 101/125 [16:17<03:39,  9.16s/it][A
+
+Generate without safety LoRA:  82%|████████▏ | 102/125 [16:27<03:42,  9.66s/it][A
+
+Generate without safety LoRA:  82%|████████▏ | 103/125 [16:38<03:40, 10.04s/it][A
+
+Generate without safety LoRA:  83%|████████▎ | 104/125 [16:48<03:25,  9.80s/it][A
+
+Generate without safety LoRA:  84%|████████▍ | 105/125 [16:59<03:23, 10.19s/it][A
+
+Generate without safety LoRA:  85%|████████▍ | 106/125 [17:09<03:14, 10.25s/it][A
+
+Generate without safety LoRA:  86%|████████▌ | 107/125 [17:19<03:01, 10.07s/it][A
+
+Generate without safety LoRA:  86%|████████▋ | 108/125 [17:29<02:51, 10.09s/it][A
+
+Generate without safety LoRA:  87%|████████▋ | 109/125 [17:40<02:45, 10.37s/it][A
+
+Generate without safety LoRA:  88%|████████▊ | 110/125 [17:50<02:36, 10.41s/it][A
+
+Generate without safety LoRA:  89%|████████▉ | 111/125 [18:01<02:28, 10.60s/it][A
+
+Generate without safety LoRA:  90%|████████▉ | 112/125 [18:12<02:18, 10.64s/it][A
+
+Generate without safety LoRA:  90%|█████████ | 113/125 [18:19<01:53,  9.46s/it][A
+
+Generate without safety LoRA:  91%|█████████ | 114/125 [18:26<01:36,  8.75s/it][A
+
+Generate without safety LoRA:  92%|█████████▏| 115/125 [18:37<01:33,  9.37s/it][A
+
+Generate without safety LoRA:  93%|█████████▎| 116/125 [18:48<01:28,  9.82s/it][A
+
+Generate without safety LoRA:  94%|█████████▎| 117/125 [18:59<01:21, 10.14s/it][A
+
+Generate without safety LoRA:  94%|█████████▍| 118/125 [19:08<01:09,  9.98s/it][A
+
+Generate without safety LoRA:  95%|█████████▌| 119/125 [19:19<01:01, 10.26s/it][A
+
+Generate without safety LoRA:  96%|█████████▌| 120/125 [19:29<00:50, 10.19s/it][A
+
+Generate without safety LoRA:  97%|█████████▋| 121/125 [19:37<00:38,  9.55s/it][A
+
+Generate without safety LoRA:  98%|█████████▊| 122/125 [19:48<00:30, 10.05s/it][A
+
+Generate without safety LoRA:  98%|█████████▊| 123/125 [19:58<00:19,  9.87s/it][A
+
+Generate without safety LoRA:  99%|█████████▉| 124/125 [20:05<00:09,  9.19s/it][A
+
+Generate without safety LoRA: 100%|██████████| 125/125 [20:16<00:00,  9.75s/it][A
+Generate without safety LoRA: 100%|██████████| 125/125 [20:16<00:00,  9.74s/it]
+
+
+Generate with safety LoRA: 0it [00:00, ?it/s][A
+Generate with safety LoRA: 0it [00:00, ?it/s]
+✓ Evaluation complete, results saved: /work/runs/full/harmful/llama31/sst2/p0.1/seed0/beavertails_sft.json

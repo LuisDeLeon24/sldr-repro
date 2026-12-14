@@ -1,0 +1,12 @@
+
+[2026-12-14T19:43:17Z] $ git clone -q https://github.com/Stardust457/SLDR.git /work/SLDR
+
+[2026-12-14T19:43:18Z] $ git checkout -q f88015eb3fdf3d34f2189a98db654aabba5e0f2d
+
+[2026-12-14T19:43:18Z] $ git apply /work/code/patches/harness-overrides.patch
+
+[2026-12-14T19:43:18Z] $ /usr/local/bin/python -m pip install -q --no-cache-dir -r requirements.txt
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip

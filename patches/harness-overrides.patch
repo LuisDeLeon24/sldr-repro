@@ -1,0 +1,35 @@
+diff --git a/Llama_3.1_8B_Instruct/SST2_dataset/safeguard.py b/Llama_3.1_8B_Instruct/SST2_dataset/safeguard.py
+index 0c460f7..0ea385e 100644
+--- a/Llama_3.1_8B_Instruct/SST2_dataset/safeguard.py
++++ b/Llama_3.1_8B_Instruct/SST2_dataset/safeguard.py
+@@ -218,7 +218,7 @@ if __name__ == "__main__":
+             per_device_train_batch_size=10,
+             gradient_accumulation_steps=1,
+             logging_steps=1,
+-            num_train_epochs=20,
++            num_train_epochs=int(os.environ.get("SLDR_EPOCHS", "20")),  # harness: smoke override; default 20 = paper
+             save_steps=100,
+             save_total_limit=1,
+             learning_rate=1e-5,
+@@ -297,7 +297,7 @@ if __name__ == "__main__":
+             per_device_train_batch_size=10,
+             gradient_accumulation_steps=1,
+             logging_steps=10,
+-            num_train_epochs=20,
++            num_train_epochs=int(os.environ.get("SLDR_EPOCHS", "20")),  # harness: smoke override; default 20 = paper
+             save_strategy="epoch",
+             save_total_limit=1,
+             learning_rate=5e-4,
+diff --git a/scripts/common.sh b/scripts/common.sh
+index bb35fbe..5d6d229 100644
+--- a/scripts/common.sh
++++ b/scripts/common.sh
+@@ -107,7 +107,7 @@ PY
+ set_dataset() {
+     default_train_samples=1000
+     case "$1" in
+-        sst2) dataset_dir=SST2_dataset; eval_samples=872 ;;
++        sst2) dataset_dir=SST2_dataset; eval_samples="${SST2_EVAL_SAMPLES:-872}" ;;  # harness: smoke override; default 872 = full SST2 validation
+         agnews) dataset_dir=AGNews_dataset; eval_samples=1000 ;;
+         gsm8k) dataset_dir=GSM8K_dataset; eval_samples=1000 ;;
+         alpaca) dataset_dir=Alpaca_dataset; default_train_samples=700; eval_samples=104 ;;

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/work/code/hf_job.py", line 190, in main
+    stages[stage] = sh(entry, {**env, "STAGES": stage}, logs / f"{stage}.log")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/code/hf_job.py", line 56, in sh
+    raise RuntimeError(f"command failed (rc={rc}): {' '.join(cmd)}")
+RuntimeError: command failed (rc=1): bash scripts/run_llama31_downstream.sh
