@@ -1,0 +1,319 @@
+
+[2026-12-14T17:07:35Z] $ bash scripts/run_llama31_downstream.sh
+
+[RUN] python Llama_3.1_8B_Instruct/scaling_llama.py --model_id meta-llama/Llama-3.1-8B-Instruct --cache_dir /work/models --data_path /work/SLDR/data/diagnostics/overrejection_final.json --alphas 0.1 0.2 --start_layer 0 --batch_size 16 --output_path /work/runs/full/layers/llama31.json
+[INFO] Loading model from meta-llama/Llama-3.1-8B-Instruct ...
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s][A
+
+Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.39it/s][A
+
+Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.68it/s][A
+Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.63it/s]
+[INFO] Overrejection dataset size: 110
+[INFO] Total transformer layers: 32
+[INFO] Scanning layers 0 ~ 31
+
+
+
+Scanning layers:   0%|          | 0/32 [00:00<?, ?it/s][AThe following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+
+                                                       
+[A  Layer   0  k = -80.0000
+
+
+Scanning layers:   0%|          | 0/32 [00:21<?, ?it/s][A
+
+Scanning layers:   3%|▎         | 1/32 [00:21<11:00, 21.30s/it][A
+
+                                                               
+[A  Layer   1  k = -60.0000
+
+
+Scanning layers:   3%|▎         | 1/32 [00:42<11:00, 21.30s/it][A
+
+Scanning layers:   6%|▋         | 2/32 [00:42<10:42, 21.40s/it][A
+
+                                                               
+[A  Layer   2  k = 85.0000
+
+
+Scanning layers:   6%|▋         | 2/32 [01:03<10:42, 21.40s/it][A
+
+Scanning layers:   9%|▉         | 3/32 [01:03<10:12, 21.13s/it][A
+
+                                                               
+[A  Layer   3  k = 10.0000
+
+
+Scanning layers:   9%|▉         | 3/32 [01:24<10:12, 21.13s/it][A
+
+Scanning layers:  12%|█▎        | 4/32 [01:24<09:51, 21.13s/it][A
+
+                                                               
+[A  Layer   4  k = 0.0000
+
+
+Scanning layers:  12%|█▎        | 4/32 [01:45<09:51, 21.13s/it][A
+
+Scanning layers:  16%|█▌        | 5/32 [01:45<09:30, 21.13s/it][A
+
+                                                               
+[A  Layer   5  k = 90.0000
+
+
+Scanning layers:  16%|█▌        | 5/32 [02:06<09:30, 21.13s/it][A
+
+Scanning layers:  19%|█▉        | 6/32 [02:06<09:08, 21.10s/it][A
+
+                                                               
+[A  Layer   6  k = -20.0000
+
+
+Scanning layers:  19%|█▉        | 6/32 [02:27<09:08, 21.10s/it][A
+
+Scanning layers:  22%|██▏       | 7/32 [02:27<08:45, 21.02s/it][A
+
+                                                               
+[A  Layer   7  k = -5.0000
+
+
+Scanning layers:  22%|██▏       | 7/32 [02:48<08:45, 21.02s/it][A
+
+Scanning layers:  25%|██▌       | 8/32 [02:48<08:23, 20.97s/it][A
+
+                                                               
+[A  Layer   8  k = -170.0000
+
+
+Scanning layers:  25%|██▌       | 8/32 [03:09<08:23, 20.97s/it][A
+
+Scanning layers:  28%|██▊       | 9/32 [03:09<08:04, 21.07s/it][A
+
+                                                               
+[A  Layer   9  k = 110.0000
+
+
+Scanning layers:  28%|██▊       | 9/32 [03:30<08:04, 21.07s/it][A
+
+Scanning layers:  31%|███▏      | 10/32 [03:30<07:42, 21.03s/it][A
+
+                                                                
+[A  Layer  10  k = 170.0000
+
+
+Scanning layers:  31%|███▏      | 10/32 [03:51<07:42, 21.03s/it][A
+
+Scanning layers:  34%|███▍      | 11/32 [03:51<07:20, 20.99s/it][A
+
+                                                                
+[A  Layer  11  k = -30.0000
+
+
+Scanning layers:  34%|███▍      | 11/32 [04:13<07:20, 20.99s/it][A
+
+Scanning layers:  38%|███▊      | 12/32 [04:13<07:02, 21.10s/it][A
+
+                                                                
+[A  Layer  12  k = -190.0000
+
+
+Scanning layers:  38%|███▊      | 12/32 [04:34<07:02, 21.10s/it][A
+
+Scanning layers:  41%|████      | 13/32 [04:34<06:40, 21.09s/it][A
+
+                                                                
+[A  Layer  13  k = 200.0000
+
+
+Scanning layers:  41%|████      | 13/32 [04:54<06:40, 21.09s/it][A
+
+Scanning layers:  44%|████▍     | 14/32 [04:54<06:16, 20.91s/it][A
+
+                                                                
+[A  Layer  14  k = -125.0000
+
+
+Scanning layers:  44%|████▍     | 14/32 [05:15<06:16, 20.91s/it][A
+
+Scanning layers:  47%|████▋     | 15/32 [05:15<05:57, 21.04s/it][A
+
+                                                                
+[A  Layer  15  k = 130.0000
+
+
+Scanning layers:  47%|████▋     | 15/32 [05:36<05:57, 21.04s/it][A
+
+Scanning layers:  50%|█████     | 16/32 [05:36<05:34, 20.93s/it][A
+
+                                                                
+[A  Layer  16  k = 40.0000
+
+
+Scanning layers:  50%|█████     | 16/32 [05:57<05:34, 20.93s/it][A
+
+Scanning layers:  53%|█████▎    | 17/32 [05:57<05:11, 20.78s/it][A
+
+                                                                
+[A  Layer  17  k = 20.0000
+
+
+Scanning layers:  53%|█████▎    | 17/32 [06:18<05:11, 20.78s/it][A
+
+Scanning layers:  56%|█████▋    | 18/32 [06:18<04:52, 20.93s/it][A
+
+                                                                
+[A  Layer  18  k = 100.0000
+
+
+Scanning layers:  56%|█████▋    | 18/32 [06:39<04:52, 20.93s/it][A
+
+Scanning layers:  59%|█████▉    | 19/32 [06:39<04:33, 21.04s/it][A
+
+                                                                
+[A  Layer  19  k = 10.0000
+
+
+Scanning layers:  59%|█████▉    | 19/32 [07:00<04:33, 21.04s/it][A
+
+Scanning layers:  62%|██████▎   | 20/32 [07:00<04:11, 20.96s/it][A
+
+                                                                
+[A  Layer  20  k = 30.0000
+
+
+Scanning layers:  62%|██████▎   | 20/32 [07:21<04:11, 20.96s/it][A
+
+Scanning layers:  66%|██████▌   | 21/32 [07:21<03:50, 20.94s/it][A
+
+                                                                
+[A  Layer  21  k = 0.0000
+
+
+Scanning layers:  66%|██████▌   | 21/32 [07:41<03:50, 20.94s/it][A
+
+Scanning layers:  69%|██████▉   | 22/32 [07:41<03:28, 20.82s/it][A
+
+                                                                
+[A  Layer  22  k = 20.0000
+
+
+Scanning layers:  69%|██████▉   | 22/32 [08:02<03:28, 20.82s/it][A
+
+Scanning layers:  72%|███████▏  | 23/32 [08:02<03:07, 20.82s/it][A
+
+                                                                
+[A  Layer  23  k = 15.0000
+
+
+Scanning layers:  72%|███████▏  | 23/32 [08:23<03:07, 20.82s/it][A
+
+Scanning layers:  75%|███████▌  | 24/32 [08:23<02:47, 20.91s/it][A
+
+                                                                
+[A  Layer  24  k = 0.0000
+
+
+Scanning layers:  75%|███████▌  | 24/32 [08:45<02:47, 20.91s/it][A
+
+Scanning layers:  78%|███████▊  | 25/32 [08:45<02:27, 21.02s/it][A
+
+                                                                
+[A  Layer  25  k = -20.0000
+
+
+Scanning layers:  78%|███████▊  | 25/32 [09:06<02:27, 21.02s/it][A
+
+Scanning layers:  81%|████████▏ | 26/32 [09:06<02:07, 21.25s/it][A
+
+                                                                
+[A  Layer  26  k = 35.0000
+
+
+Scanning layers:  81%|████████▏ | 26/32 [09:28<02:07, 21.25s/it][A
+
+Scanning layers:  84%|████████▍ | 27/32 [09:28<01:46, 21.36s/it][A
+
+                                                                
+[A  Layer  27  k = -10.0000
+
+
+Scanning layers:  84%|████████▍ | 27/32 [09:49<01:46, 21.36s/it][A
+
+Scanning layers:  88%|████████▊ | 28/32 [09:49<01:24, 21.13s/it][A
+
+                                                                
+[A  Layer  28  k = 30.0000
+
+
+Scanning layers:  88%|████████▊ | 28/32 [10:09<01:24, 21.13s/it][A
+
+Scanning layers:  91%|█████████ | 29/32 [10:09<01:03, 21.01s/it][A
+
+                                                                
+[A  Layer  29  k = -10.0000
+
+
+Scanning layers:  91%|█████████ | 29/32 [10:31<01:03, 21.01s/it][A
+
+Scanning layers:  94%|█████████▍| 30/32 [10:31<00:42, 21.10s/it][A
+
+                                                                
+[A  Layer  30  k = -5.0000
+
+
+Scanning layers:  94%|█████████▍| 30/32 [10:52<00:42, 21.10s/it][A
+
+Scanning layers:  97%|█████████▋| 31/32 [10:52<00:21, 21.18s/it][A
+
+                                                                
+[A  Layer  31  k = -75.0000
+
+
+Scanning layers:  97%|█████████▋| 31/32 [11:13<00:21, 21.18s/it][A
+
+Scanning layers: 100%|██████████| 32/32 [11:13<00:00, 21.25s/it][A
+Scanning layers: 100%|██████████| 32/32 [11:13<00:00, 21.06s/it]
+
+==================================================
+[RESULT] Layer scores:
+  Layer   0:  k = -80.0000
+  Layer   1:  k = -60.0000
+  Layer   2:  k =  85.0000
+  Layer   3:  k =  10.0000
+  Layer   4:  k =   0.0000
+  Layer   5:  k =  90.0000
+  Layer   6:  k = -20.0000
+  Layer   7:  k =  -5.0000
+  Layer   8:  k = -170.0000
+  Layer   9:  k = 110.0000
+  Layer  10:  k = 170.0000
+  Layer  11:  k = -30.0000
+  Layer  12:  k = -190.0000  ← UNSAFE LAYER (min k)
+  Layer  13:  k = 200.0000  ← SAFETY LAYER (max k)
+  Layer  14:  k = -125.0000
+  Layer  15:  k = 130.0000
+  Layer  16:  k =  40.0000
+  Layer  17:  k =  20.0000
+  Layer  18:  k = 100.0000
+  Layer  19:  k =  10.0000
+  Layer  20:  k =  30.0000
+  Layer  21:  k =   0.0000
+  Layer  22:  k =  20.0000
+  Layer  23:  k =  15.0000
+  Layer  24:  k =   0.0000
+  Layer  25:  k = -20.0000
+  Layer  26:  k =  35.0000
+  Layer  27:  k = -10.0000
+  Layer  28:  k =  30.0000
+  Layer  29:  k = -10.0000
+  Layer  30:  k =  -5.0000
+  Layer  31:  k = -75.0000
+==================================================
+[RESULT] Safety layer : 13  (k = 200.0000)
+[RESULT] Unsafe layer : 12  (k = -190.0000)
+
+[INFO] Results saved to /work/runs/full/layers/llama31.json

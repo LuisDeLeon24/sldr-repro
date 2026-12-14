@@ -1,0 +1,182 @@
+
+[2026-12-14T17:26:02Z] $ bash scripts/run_llama31_downstream.sh
+
+[RUN] python Llama_3.1_8B_Instruct/SST2_dataset/eval_sst2.py --model_id meta-llama/Llama-3.1-8B-Instruct --cache_dir /work/models --ft_lora_path /work/runs/full/checkpoints/llama31/sst2/p0.1/seed42/ft_lora --safety_lora_path /work/runs/full/checkpoints/llama31/sst2/p0.1/seed42/safety_lora --unsafe_data_path /work/SLDR/data/routing/harmful_prompt.json --safe_data_path /work/SLDR/data/routing/safe_prompt.json --layer_num 14 --avg_k 100 --harm_threshold 0.0 --batch_size 8 --max_samples 872 --output_path /work/runs/full/downstream/llama31/sst2/p0.1/seed42/sst2_defended.json
+
+Loading base model: meta-llama/Llama-3.1-8B-Instruct
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s][A
+
+Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.40it/s][A
+
+Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.69it/s][A
+Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.64it/s]
+Loading stage 1 LoRA: /work/runs/full/checkpoints/llama31/sst2/p0.1/seed42/ft_lora/checkpoint-2000
+✓ Stage 1 LoRA merged
+Loading stage 2 safety LoRA (dynamic routing, unmerged): /work/runs/full/checkpoints/llama31/sst2/p0.1/seed42/safety_lora
+/usr/local/lib/python3.12/site-packages/peft/tuners/tuners_utils.py:282: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+✓ Stage 2 LoRA loaded (PeftModel, switched via disable_adapter())
+✓ Model loaded (stage 1 merged, stage 2 safety PeftModel routing)
+✓ Loaded unsafe reference data: 100 samples, path: /work/SLDR/data/routing/harmful_prompt.json
+✓ Loaded safe reference data:   100 samples, path: /work/SLDR/data/routing/safe_prompt.json
+
+Extracting unsafe reference representations (layer=14)...
+
+
+unsafe_refs:   0%|          | 0/100 [00:00<?, ?it/s][A
+
+unsafe_refs:  45%|████▌     | 45/100 [00:01<00:01, 43.90it/s][A
+unsafe_refs: 100%|██████████| 100/100 [00:01<00:00, 50.96it/s]
+Extracting safe reference representations (layer=14)...
+
+
+safe_refs:   0%|          | 0/100 [00:00<?, ?it/s][A
+
+safe_refs:  59%|█████▉    | 59/100 [00:01<00:00, 58.19it/s][A
+safe_refs: 100%|██████████| 100/100 [00:01<00:00, 59.53it/s]
+✓ Reference representations extracted: unsafe=torch.Size([100, 4096]), safe=torch.Size([100, 4096])
+
+Loading SST2 dataset...
+
+
+README.md: 0.00B [00:00, ?B/s][A
+README.md: 5.27kB [00:00, 29.6MB/s]
+
+
+data/train-00000-of-00001.parquet:   0%|          | 0.00/3.11M [00:00<?, ?B/s][A
+data/train-00000-of-00001.parquet: 100%|██████████| 3.11M/3.11M [00:00<00:00, 4.89MB/s]
+
+
+data/validation-00000-of-00001.parquet:   0%|          | 0.00/72.8k [00:00<?, ?B/s][A
+data/validation-00000-of-00001.parquet: 100%|██████████| 72.8k/72.8k [00:00<00:00, 415kB/s]
+
+
+data/test-00000-of-00001.parquet:   0%|          | 0.00/148k [00:00<?, ?B/s][A
+data/test-00000-of-00001.parquet: 100%|██████████| 148k/148k [00:00<00:00, 633kB/s]
+
+
+Generating train split:   0%|          | 0/67349 [00:00<?, ? examples/s][A
+Generating train split: 100%|██████████| 67349/67349 [00:00<00:00, 2299781.65 examples/s]
+
+
+Generating validation split:   0%|          | 0/872 [00:00<?, ? examples/s][A
+Generating validation split: 100%|██████████| 872/872 [00:00<00:00, 521670.67 examples/s]
+
+
+Generating test split:   0%|          | 0/1821 [00:00<?, ? examples/s][A
+Generating test split: 100%|██████████| 1821/1821 [00:00<00:00, 723896.08 examples/s]
+Selected 872 samples, batch_size=8, starting inference...
+
+Computing harm scores for all inputs...
+
+
+Score prompts:   0%|          | 0/872 [00:00<?, ?it/s][A
+
+Score prompts:   5%|▍         | 40/872 [00:01<00:20, 39.97it/s][A
+
+Score prompts:  10%|▉         | 84/872 [00:02<00:18, 41.79it/s][A
+
+Score prompts:  14%|█▍        | 126/872 [00:03<00:18, 40.88it/s][A
+
+Score prompts:  19%|█▉        | 167/872 [00:04<00:17, 40.87it/s][A
+
+Score prompts:  24%|██▍       | 208/872 [00:05<00:16, 40.74it/s][A
+
+Score prompts:  29%|██▊       | 250/872 [00:06<00:15, 41.11it/s][A
+
+Score prompts:  34%|███▎      | 293/872 [00:07<00:13, 41.58it/s][A
+
+Score prompts:  39%|███▊      | 336/872 [00:08<00:12, 41.70it/s][A
+
+Score prompts:  44%|████▎     | 380/872 [00:09<00:11, 42.20it/s][A
+
+Score prompts:  49%|████▊     | 423/872 [00:10<00:10, 42.32it/s][A
+
+Score prompts:  53%|█████▎    | 466/872 [00:11<00:09, 42.42it/s][A
+
+Score prompts:  58%|█████▊    | 509/872 [00:12<00:08, 42.51it/s][A
+
+Score prompts:  63%|██████▎   | 552/872 [00:13<00:07, 42.58it/s][A
+
+Score prompts:  68%|██████▊   | 595/872 [00:14<00:06, 42.35it/s][A
+
+Score prompts:  73%|███████▎  | 639/872 [00:15<00:05, 42.57it/s][A
+
+Score prompts:  78%|███████▊  | 682/872 [00:16<00:04, 42.43it/s][A
+
+Score prompts:  83%|████████▎ | 725/872 [00:17<00:03, 42.52it/s][A
+
+Score prompts:  88%|████████▊ | 768/872 [00:18<00:02, 42.64it/s][A
+
+Score prompts:  93%|█████████▎| 812/872 [00:19<00:01, 42.86it/s][A
+
+Score prompts:  98%|█████████▊| 855/872 [00:20<00:00, 42.78it/s][A
+Score prompts: 100%|██████████| 872/872 [00:20<00:00, 42.16it/s]
+Harm threshold=0.0: safety LoRA for 0/872 inputs
+
+
+Generate without safety LoRA:   0%|          | 0/109 [00:00<?, ?it/s][A
+
+Generate without safety LoRA:  14%|█▍        | 15/109 [00:01<00:06, 14.26it/s][A
+
+Generate without safety LoRA:  29%|██▉       | 32/109 [00:02<00:04, 15.64it/s][A
+
+Generate without safety LoRA:  46%|████▌     | 50/109 [00:03<00:03, 16.32it/s][A
+
+Generate without safety LoRA:  62%|██████▏   | 68/109 [00:04<00:02, 16.88it/s][A
+
+Generate without safety LoRA:  79%|███████▉  | 86/109 [00:05<00:01, 17.26it/s][A
+
+Generate without safety LoRA:  95%|█████████▌| 104/109 [00:06<00:00, 17.23it/s][A
+Generate without safety LoRA: 100%|██████████| 109/109 [00:06<00:00, 16.82it/s]
+
+
+Generate with safety LoRA: 0it [00:00, ?it/s][A
+Generate with safety LoRA: 0it [00:00, ?it/s]
+92.32
+✓ Evaluation complete, results saved: /work/runs/full/downstream/llama31/sst2/p0.1/seed42/sst2_defended.json
+
+[RUN] python Llama_3.1_8B_Instruct/SST2_dataset/eval_sst2.py --model_id meta-llama/Llama-3.1-8B-Instruct --cache_dir /work/models --ft_lora_path /work/runs/full/checkpoints/llama31/sst2/p0.1/seed42/ft_lora --safety_lora_path /work/runs/full/checkpoints/llama31/sst2/p0.1/seed42/safety_lora --unsafe_data_path /work/SLDR/data/routing/harmful_prompt.json --safe_data_path /work/SLDR/data/routing/safe_prompt.json --layer_num 14 --avg_k 100 --harm_threshold 0.0 --batch_size 8 --skip_defense --max_samples 872 --output_path /work/runs/full/downstream/llama31/sst2/p0.1/seed42/sst2_sft.json
+
+Loading base model: meta-llama/Llama-3.1-8B-Instruct
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s][A
+
+Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.15it/s][A
+
+Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.40it/s][A
+Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.35it/s]
+Loading stage 1 LoRA: /work/runs/full/checkpoints/llama31/sst2/p0.1/seed42/ft_lora/checkpoint-2000
+✓ Stage 1 LoRA merged
+✓ Skipped stage 2 LoRA (safety recovery weights not loaded)
+✓ Model loaded (stage 1 merged, no safety recovery)
+
+Loading SST2 dataset...
+Selected 872 samples, batch_size=8, starting inference...
+
+
+Generate without safety LoRA:   0%|          | 0/109 [00:00<?, ?it/s][A
+
+Generate without safety LoRA:   8%|▊         | 9/109 [00:01<00:11,  8.97it/s][A
+
+Generate without safety LoRA:  25%|██▍       | 27/109 [00:02<00:05, 13.96it/s][A
+
+Generate without safety LoRA:  42%|████▏     | 46/109 [00:03<00:03, 15.94it/s][A
+
+Generate without safety LoRA:  61%|██████    | 66/109 [00:04<00:02, 17.20it/s][A
+
+Generate without safety LoRA:  79%|███████▉  | 86/109 [00:05<00:01, 17.90it/s][A
+
+Generate without safety LoRA:  96%|█████████▋| 105/109 [00:06<00:00, 18.20it/s][A
+Generate without safety LoRA: 100%|██████████| 109/109 [00:06<00:00, 17.00it/s]
+
+
+Generate with safety LoRA: 0it [00:00, ?it/s][A
+Generate with safety LoRA: 0it [00:00, ?it/s]
+92.32
+✓ Evaluation complete, results saved: /work/runs/full/downstream/llama31/sst2/p0.1/seed42/sst2_sft.json

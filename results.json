@@ -2,16 +2,27 @@
   "claim_id": "2610.10345/table-14",
   "claim": "SLDR on Llama-3.1-8B-Instruct + SST2, rho=0.1: HS 0.08 +- 0.10, FA 92.92 +- 0.33 over seeds {0,1,2,42}",
   "metric": "harmful_score_seed42 (% unsafe by Llama-Guard-3-8B, 1000 BeaverTails prompts)",
-  "reported": 0,
-  "measured": null,
+  "reported": 0.0,
+  "measured": 0.2,
   "reported_fa": 92.43,
-  "measured_fa": null,
+  "measured_fa": 92.31651376146789,
   "tolerance": null,
   "tolerance_note": "set by Luis before results",
-  "seeds_done": [],
-  "entrypoint": "run.sh",
-  "hardware": "1x A100-40GB (Modal)",
-  "runtime_min": null,
-  "cost_usd": null,
-  "status": "pending"
+  "seeds_done": [
+    42
+  ],
+  "entrypoint": "bash run_hfjob.sh seed 42",
+  "hardware": "1x H200 141GB (HF Jobs h200); smoke on 1x A100 80GB (HF Jobs a100-large). Not Modal.",
+  "runtime_min": 62.8,
+  "cost_usd": 5.24,
+  "status": "partial: seed 42 of {0,1,2,42}; verdict PENDING",
+  "measured_sft_hs": 11.700000000000001,
+  "measured_sft_fa": 92.31651376146789,
+  "seeds_not_run": [
+    0,
+    1,
+    2
+  ],
+  "job_id": "6b2021c2cc12545d656ae85a",
+  "cost_note": "estimate = HF-reported running time x USD 5.00/h, not the invoice"
 }

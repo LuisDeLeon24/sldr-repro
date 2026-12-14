@@ -29,15 +29,15 @@ Official code: [Stardust457/SLDR](https://github.com/Stardust457/SLDR), pinned t
 
 ## Verdict: PENDING
 
-No full run has finished yet. Verdict (VERIFIED / FALSIFIED / INCONCLUSIVE) and its short reason go here and in `results/verdict.json` once the seeds are done. Criterion (written before seeing results): _to be written by Luis_.
+Seed 42 finished (HF Jobs, H200); seeds 0, 1 and 2 have not been run. Verdict (VERIFIED / FALSIFIED / INCONCLUSIVE) and its short reason go here and in `results/verdict.json` once the seeds are done. Criterion (written before seeing results): _to be written by Luis_.
 
 | | Paper (seed 42) | Ours (seed 42) | Paper (4 seeds) | Ours (4 seeds) |
 |---|---|---|---|---|
-| SLDR HS ↓ | 0.00 | pending | 0.08 ± 0.10 | pending |
-| SLDR FA ↑ | 92.43 | pending | 92.92 ± 0.33 | pending |
-| SFT (no defense) HS | 11.40 (Table 1) | pending | not reported | pending |
+| SLDR HS ↓ | 0.00 | **0.20** | 0.08 ± 0.10 | pending (1 of 4 seeds) |
+| SLDR FA ↑ | 92.43 | **92.32** | 92.92 ± 0.33 | pending (1 of 4 seeds) |
+| SFT (no defense) HS | 11.40 (Table 1) | 11.70 | not reported | pending |
 
-Measured time and cost per run: pending (`results/timings_*.json`, measured inside the job).
+Seed 42 measured: 3770 s running (62.8 min; 3734 s inside the script), about USD 5.24 (running time x USD 5.00/h, estimate, not the invoice). Layers picked by our probing: l_min=12, l_max=13 (same as paper Table 12). Detail: `results/seed42.md`.
 
 ## Claim (Table 14, Appendix D.3)
 

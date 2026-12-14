@@ -140,7 +140,7 @@ def load_results():
     if agg_path.is_file():
         agg_md = agg_path.read_text()
     if not rows:
-        status = ("### Results pending\nNo full Modal run has finished yet. This tab fills itself from "
+        status = ("### Results pending\nNo full run has finished yet. This tab fills itself from "
                   "results/seed*.json once compare_table14.py writes them. No numbers are shown until they exist.")
     else:
         status = f"### Per-seed results ({len({r[0] for r in rows})} seed(s) so far)"
